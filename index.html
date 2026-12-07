@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kosta - Cari Kost Lebih Mudah</title>
+  <meta name="description" content="Cari kost berdasarkan nama, alamat, atau daerah. Bandingkan harga dan fasilitas dengan mudah.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#rekomendasi">Lewati ke daftar kost</a>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Kosta beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+        </span>
+        <span class="brand-name">Kosta</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Menu utama">
+        <a href="#rekomendasi">Cari kost</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#pemilik">Pasang iklan</a>
+        <a class="btn btn-light" href="#favorit-info" id="favNavBtn">
+          Favorit <span class="badge" id="favCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-shape hero-shape-1" aria-hidden="true"></div>
+      <div class="hero-shape hero-shape-2" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <h1>Cari kost yang pas,<br>tinggal ketik.</h1>
+        <p class="hero-sub">Bandingkan harga, fasilitas, dan lokasi kost di kotamu, lalu pilih yang paling cocok untuk kantongmu.</p>
+
+        <form class="search-box" id="searchForm" role="search">
+          <label class="sr-only" for="searchInput">Cari kost berdasarkan nama, alamat, atau daerah</label>
+          <input id="searchInput" type="search" placeholder="Cari nama kost / alamat / daerah" autocomplete="off">
+          <button type="submit" class="search-btn" aria-label="Cari kost">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- REKOMENDASI -->
+    <section class="section container" id="rekomendasi">
+      <div class="section-head">
+        <h2>Rekomendasi Kost Untukmu</h2>
+        <span class="underline" aria-hidden="true"></span>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="typeChips" role="group" aria-label="Jenis kost">
+          <button class="chip is-active" data-type="all" aria-pressed="true">Semua</button>
+          <button class="chip" data-type="putra" aria-pressed="false">Putra</button>
+          <button class="chip" data-type="putri" aria-pressed="false">Putri</button>
+          <button class="chip" data-type="campur" aria-pressed="false">Campur</button>
+        </div>
+
+        <div class="selects">
+          <label class="select-wrap">
+            <span class="sr-only">Batas harga</span>
+            <select id="priceSelect">
+              <option value="0">Semua harga</option>
+              <option value="1000000">Maks. Rp 1.000.000</option>
+              <option value="1500000">Maks. Rp 1.500.000</option>
+              <option value="2000000">Maks. Rp 2.000.000</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only">Urutkan</span>
+            <select id="sortSelect">
+              <option value="default">Urutan awal</option>
+              <option value="low">Harga terendah</option>
+              <option value="high">Harga tertinggi</option>
+              <option value="name">Nama A-Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+      <div class="grid" id="listing"></div>
+
+      <div class="empty" id="emptyState" hidden>
+        <strong>Kost belum ditemukan</strong>
+        <p>Coba kata kunci lain, atau longgarkan filter harga dan jenis kost.</p>
+        <button class="btn btn-dark" id="resetBtn" type="button">Reset pencarian</button>
+      </div>
+
+      <p class="fav-info" id="favorit-info"></p>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section class="section container" id="cara-kerja">
+      <div class="section-head">
+        <h2>Dapat kost dalam tiga langkah</h2>
+        <span class="underline" aria-hidden="true"></span>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </div>
+          <h3>1. Cari</h3>
+          <p>Ketik nama kost, alamat, atau daerah yang kamu mau.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+          </div>
+          <h3>2. Bandingkan</h3>
+          <p>Lihat harga, fasilitas, dan jenis kost, lalu simpan yang cocok ke favorit.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          </div>
+          <h3>3. Hubungi pemilik</h3>
+          <p>Tanya langsung lewat WhatsApp, atur jadwal survei, lalu pindahan.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PEMILIK KOST -->
+    <section class="container owner-wrap" id="pemilik">
+      <div class="owner reveal">
+        <div>
+          <h2>Punya kost? Pasang iklannya di Kosta.</h2>
+          <p>Tampilkan kamar kosongmu ke orang yang sedang mencari tempat tinggal.</p>
+        </div>
+        <a class="btn btn-accent" id="ownerBtn" href="#" target="_blank" rel="noopener">Pasang iklan</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Kosta</strong> <span>Cari kost lebih mudah</span></div>
+      <small>Contoh desain. Data kost di halaman ini hanya ilustrasi.</small>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Kembali ke atas" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
